@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Problem 6</title>
+    <style>
+        /* Simple table styling */
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+    </style>
+
+    <script>
+        // Global array to store student objects
+        var students = [];
+
+        // Student object constructor
+        function Student(name, regNo, dept, gender) {
+            this.name = name;
+            this.regNo = regNo;
+            this.dept = dept;
+            this.gender = gender;
+
+            // Object method using this keyword
+            this.getData = function() {
+                return "<tr><td>" + this.name + "</td><td>" + this.regNo + "</td><td>" + this.dept + "</td><td>" + this.gender + "</td></tr>";
+            };
+        }
+
+        // Add student details
+        function addStudent() {
+            var name = document.getElementById("name").value;
+            var regNo = document.getElementById("regNo").value;
+            var dept = document.getElementById("dept").value;
+            var gender = document.querySelector('input[name="gender"]:checked').value;
+
+            var s = new Student(name, regNo, dept, gender);
+            students.push(s);
+
+            displayStudents();
+
+            // Reset form and focus on first field
+            document.getElementById("studentForm").reset();
+            document.getElementById("name").focus();
+        }
+
+        // Display all students in table format
+        function displayStudents() {
+            var data = "<table><tr><th>Name</th><th>Reg No</th><th>Department</th><th>Gender</th></tr>";
+
+            for (var i = 0; i < students.length; i++) {
+                data += students[i].getData();
+            }
+
+            data += "</table>";
+            document.getElementById("output").innerHTML = data;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Student Information System</h2>
+
+    <form id="studentForm">
+        Name: <input type="text" id="name"><br><br>
+        Reg No: <input type="text" id="regNo"><br><br>
+
+        Department:
+        <select id="dept">
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+        </select><br><br>
+
+        Gender:
+        <input type="radio" name="gender" value="Male" checked> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        <button type="button" onclick="addStudent()">Add Student</button>
+        <button type="reset">Reset</button>
+    </form>
+
+    <br>
+    <div id="output"></div>
+    <h1>D.Abhishek</h1>
+    <h1>24BKT0064</h1>
+
+</body>
+</html>
